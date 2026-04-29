@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #030308;
+  --color-foreground: #f8fafc;
+  --color-primary: #00f0ff;
+  --color-primary-dark: #00bccc;
+  --color-secondary: #ff00ea;
+  --color-card: rgba(255, 255, 255, 0.02);
+  --color-card-border: rgba(255, 255, 255, 0.08);
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #030305;
+    background-image: 
+      /* Subtle Blue Points / Dotted Grid */
+      radial-gradient(rgba(0, 240, 255, 0.25) 1.5px, transparent 1.5px),
+      /* Rich Radial Gradient: Blue point in center fading to Dark space */
+      radial-gradient(circle at center, rgba(0, 150, 255, 0.15) 0%, #030305 60%);
+    background-size: 
+      30px 30px,
+      100% 100%;
+    background-position: 
+      0 0,
+      center center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card border border-card-border backdrop-blur-md shadow-lg;
+  }
+  .neon-text {
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.5), 0 0 20px rgba(0, 229, 255, 0.3);
+  }
+  .neon-box {
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2), inset 0 0 10px rgba(0, 229, 255, 0.1);
+  }
+}
